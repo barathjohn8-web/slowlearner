@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Education Assessment - Student</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.2em;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #fff 0%, #f0f0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 45px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 0.8s ease-out;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.2), 0 0 1px rgba(255, 255, 255, 0.5) inset;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 1em;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8e8f0;
+            border-radius: 12px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 12px;
+            font-size: 1.04em;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            margin-left: 10px;
+            box-shadow: 0 8px 20px rgba(108, 117, 125, 0.25);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 15px 35px rgba(108, 117, 125, 0.4);
+        }
+        
+        .test-section {
+            display: none;
+        }
+        
+        .test-section.active {
+            display: block;
+        }
+        
+        .test-header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .test-header h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        .question {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f5f7ff 100%);
+            border-radius: 16px;
+            border-left: 5px solid #667eea;
+            border: 2px solid #e8eaff;
+            animation: fadeInUp 0.6s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
+        }
+        
+        .question-number {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 0.85em;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .question-text {
+            color: #222;
+            font-size: 1.15em;
+            font-weight: 600;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .mcq-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .option {
+            padding: 14px 18px;
+            border: 2.5px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            font-size: 1em;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.08);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+        }
+        
+        .option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .writing-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.3s;
+        }
+        
+        .writing-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .word-count {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 4px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: linear-gradient(135deg, #fee 0%, #fdd 100%);
+            color: #721c24;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #f5c6cb;
+            animation: shake 0.5s ease;
+        }
+        
+        .success {
+            background: linear-gradient(135deg, #dff0d8 0%, #d4edda 100%);
+            color: #155724;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #c3e6cb;
+            animation: slideInDown 0.5s ease;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .result-card {
+            background: linear-gradient(140deg, rgba(255, 255, 255, 0.92), rgba(242, 245, 255, 0.9));
+            border: 1px solid rgba(157, 170, 214, 0.45);
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+        }
+
+        .result-label {
+            font-size: 0.95em;
+            color: #596070;
+            margin-bottom: 6px;
+        }
+
+        .result-value {
+            font-size: 3em;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+        }
+
+        .result-value.mcq {
+            color: #4d67db;
+        }
+
+        .result-value.writing {
+            color: #6e44b3;
+        }
+
+        .improve-box {
+            background: linear-gradient(135deg, #fff6d6 0%, #ffefbf 100%);
+            padding: 18px 20px;
+            border-radius: 12px;
+            border: 1px solid #e6c563;
+            color: #4a3a08;
+            line-height: 1.55;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .improve-box strong {
+            color: #6f5300;
+            display: block;
+            margin-bottom: 6px;
+        }
+        
+        .info {
+            background: linear-gradient(135deg, #d1ecf1 0%, #c9e4f0 100%);
+            color: #0c5460;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #bee5eb;
+            animation: slideInDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-5px); }
+            40% { transform: translateX(5px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Student-specific violet theme */
+        body {
+            background: radial-gradient(circle at 10% 0%, #3b1c68 0%, #1a1237 45%, #0a0718 100%);
+            color: #f3e9ff;
+        }
+
+        body::before {
+            background-image: linear-gradient(rgba(188, 127, 255, 0.06) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(188, 127, 255, 0.05) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .card {
+            background: rgba(20, 14, 37, 0.9);
+            border: 1px solid rgba(188, 127, 255, 0.24);
+            box-shadow: 0 0 0 1px rgba(188, 127, 255, 0.08), 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .header h1 {
+            color: #d2a8ff;
+            background: none;
+            -webkit-text-fill-color: initial;
+            text-shadow: 0 0 18px rgba(188, 127, 255, 0.35);
+        }
+
+        .header p,
+        .form-group label,
+        .test-header h2,
+        .question-text {
+            color: #ecdfff;
+        }
+
+        .form-group input,
+        .writing-input,
+        .option {
+            background: rgba(10, 7, 20, 0.65);
+            border-color: rgba(188, 127, 255, 0.28);
+            color: #f3e9ff;
+        }
+
+        .form-group input:focus,
+        .writing-input:focus {
+            border-color: #bc7fff;
+            background: rgba(10, 7, 20, 0.85);
+            color: #f3e9ff;
+            box-shadow: 0 0 0 4px rgba(188, 127, 255, 0.12);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #8f4fff 0%, #7030da 100%);
+            box-shadow: 0 10px 24px rgba(188, 127, 255, 0.25);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #4e3f73 0%, #3d315e 100%);
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #8f4fff 0%, #bc7fff 100%);
+        }
+
+        .question {
+            background: rgba(12, 9, 24, 0.6);
+            border-left-color: #bc7fff;
+            border-color: rgba(188, 127, 255, 0.26);
+        }
+
+        .question-number {
+            color: #bc7fff;
+        }
+
+        .option:hover {
+            border-color: #bc7fff;
+            background: rgba(188, 127, 255, 0.12);
+            box-shadow: 0 8px 20px rgba(188, 127, 255, 0.2);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #8f4fff 0%, #7030da 100%);
+            border-color: #bc7fff;
+            box-shadow: 0 8px 25px rgba(188, 127, 255, 0.32);
+        }
+
+        @media (max-width: 760px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-value {
+                font-size: 2.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1> AI Assessment System</h1>
+            <p>Interactive Learning & Evaluation Platform</p>
+        </div>
+        
+        <!-- Start Test Section -->
+        <div class="card" id="start-section">
+            <div class="form-section">
+                <h2 style="margin-bottom: 30px; color: #333;">Begin Your Test</h2>
+                
+                <div class="form-group">
+                    <label for="student_name">Student Name *</label>
+                    <input type="text" id="student_name" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="topics">Topics (comma separated) *</label>
+                    <input type="text" id="topics" placeholder="e.g., variables, loops, arrays" required>
+                </div>
+                
+                <div id="error-msg"></div>
+                
+                <button class="btn" onclick="startTest(this)">Start Test</button>
+            </div>
+        </div>
+        
+        <!-- Test Section -->
+        <div class="card test-section" id="test-section">
+            <div class="test-header">
+                <h2 id="student-name-display"></h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div id="questions-container"></div>
+            
+            <div class="button-group">
+                <button class="btn" onclick="submitAnswers(this)">Submit Answers</button>
+                <button class="btn btn-secondary" onclick="startOver()">Start Over</button>
+            </div>
+        </div>
+        
+        <!-- Results Section -->
+        <div class="card test-section" id="results-section">
+            <div class="test-header">
+                <h2>Test Results</h2>
+            </div>
+            <div id="results-container"></div>
+            <div class="button-group">
+                <button class="btn" onclick="startOver()">Take Another Test</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentTest = null;
+        const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '';
+
+        function formatFetchError(error) {
+            if (error instanceof TypeError) {
+                return 'Cannot reach backend API. Start server: python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000';
+            }
+            return error.message;
+        }
+        
+        async function startTest(button) {
+            const studentName = document.getElementById('student_name').value.trim();
+            const topics = document.getElementById('topics').value.trim().split(',').map(t => t.trim()).filter(t => t);
+            
+            if (!studentName || topics.length === 0) {
+                showError('Please enter your name and at least one topic');
+                return;
+            }
+            
+            try {
+                document.getElementById('error-msg').innerHTML = '';
+                const btn = button;
+                btn.disabled = true;
+                btn.innerHTML = '<span class="loading"></span> Starting Test...';
+
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 15000);
+                let response;
+                try {
+                    response = await fetch(`${API_BASE}/api/start-test`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ student_name: studentName, topics: topics }),
+                        signal: controller.signal
+                    });
+                } finally {
+                    clearTimeout(timeoutId);
+                }
+                
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status}`);
+                }
+                
+                currentTest = await response.json();
+                renderTest(studentName);
+                
+                document.getElementById('start-section').style.display = 'none';
+                document.getElementById('test-section').classList.add('active');
+                
+            } catch (error) {
+                if (error.name === 'AbortError') {
+                    showError('Start test request timed out. Check backend server and try again.');
+                    return;
+                }
+                showError('Error starting test: ' + formatFetchError(error));
+                console.error(error);
+            } finally {
+                const btn = button;
+                btn.disabled = false;
+                btn.innerHTML = 'Start Test';
+            }
+        }
+        
+        function renderTest(studentName) {
+            const container = document.getElementById('questions-container');
+            const totalQuestions = (currentTest.mcq?.length || 0) + (currentTest.writing_test?.length || 0);
+            
+            document.getElementById('student-name-display').textContent = `Hello, ${studentName}!`;
+            
+            let html = '';
+            
+            // MCQ Questions
+            (currentTest.mcq || []).forEach((q, idx) => {
+                html += `
+                    <div class="question">
+                        <div class="question-number">Multiple Choice Question ${idx + 1}</div>
+                        <div class="question-text">${q.question}</div>
+                        <div class="mcq-options">
+                            ${(q.options || []).map((opt, optIdx) => `
+                                <button class="option" data-question="${idx}" data-option="${optIdx}">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <input type="hidden" id="mcq-${idx}" value="">
+                    </div>
+                `;
+            });
+            
+            // Writing Questions
+            (currentTest.writing_test || []).forEach((q, idx) => {
+                html += `
+                    <div class="question">
+                        <div class="question-number">Writing Prompt ${idx + 1}</div>
+                        <div class="question-text">${q.prompt}</div>
+                        <textarea class="writing-input" id="writing-${idx}" placeholder="Type your answer here..." 
+                                  onkeyup="updateWordCount(${idx}, ${q.max_words || 150})"></textarea>
+                        <div class="word-count"><span id="word-count-${idx}">0</span> / ${q.max_words || 150} words</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            // Attach click handlers to MCQ options
+            document.querySelectorAll('.option').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const questionIdx = Number(this.dataset.question);
+                    const optionIdx = Number(this.dataset.option);
+                    const optionText = currentTest?.mcq?.[questionIdx]?.options?.[optionIdx] ?? this.textContent.trim();
+                    selectMCQ(questionIdx, optionText);
+                });
+            });
+        }
+        
+        function selectMCQ(index, option) {
+            document.getElementById(`mcq-${index}`).value = option;
+            const questionDiv = document.querySelectorAll('.question')[index];
+            if (questionDiv) {
+                questionDiv.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                // Find and select the clicked button
+                Array.from(questionDiv.querySelectorAll('.option')).forEach(opt => {
+                    if ((opt.textContent || '').trim() === (option || '').trim()) {
+                        opt.classList.add('selected');
+                    }
+                });
+            }
+        }
+        
+        function updateWordCount(index, maxWords) {
+            const textarea = document.getElementById(`writing-${index}`);
+            const count = textarea.value.trim().split(/\s+/).filter(w => w).length;
+            document.getElementById(`word-count-${index}`).textContent = count;
+        }
+        
+        async function submitAnswers(button) {
+            const mcqAnswers = (currentTest.mcq || []).map((_, idx) => 
+                document.getElementById(`mcq-${idx}`).value
+            );
+            const writingAnswers = (currentTest.writing_test || []).map((_, idx) => 
+                document.getElementById(`writing-${idx}`).value
+            );
+            try {
+                const btn = button;
+                btn.disabled = true;
+                btn.innerHTML = '<span class="loading"></span> Submitting...';
+                // Prepare MCQ questions in backend format
+                const mcqQuestions = (currentTest.mcq || []).map(q => ({
+                    question: q.question,
+                    options: q.options,
+                    answer: q.answer || null
+                }));
+                const writingPrompts = (currentTest.writing_test || []).map(w => w.prompt);
+                const payload = {
+                    student_name: document.getElementById('student_name').value,
+                    mcq_questions: mcqQuestions,
+                    mcq_answers: mcqAnswers,
+                    writing_prompts: writingPrompts,
+                    writing_answers: writingAnswers
+                };
+                const response = await fetch(`${API_BASE}/api/save-test-flow`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status}`);
+                }
+                const result = await response.json();
+                if (result.status === 'success') {
+                    if (result.notifications?.triggered) {
+                        const parentStatus = result.notifications?.parent?.status || 'unknown';
+                        const teacherStatus = result.notifications?.teacher?.status || 'unknown';
+                        alert(`Slow learner alert triggered.\nParent notify: ${parentStatus}\nTeacher notify: ${teacherStatus}`);
+                    }
+                    // Compose results object for showResults
+                    showResults({
+                        mcq_score: result.mcq_score ?? result.score ?? 0,
+                        writing_score_0_10: result.writing_score_0_10 ?? 0,
+                        learner_type: result.learner_type,
+                        weak_topics: result.weak_topics ?? [],
+                        confidence_level: result.confidence_level ?? '',
+                    });
+                } else {
+                    alert('Error: ' + (result.message || 'Unknown error'));
+                }
+            } catch (error) {
+                alert('Error submitting answers: ' + formatFetchError(error));
+                console.error(error);
+            } finally {
+                const btn = button;
+                btn.disabled = false;
+                btn.innerHTML = 'Submit Answers';
+            }
+        }
+        
+        function showResults(results) {
+            const container = document.getElementById('results-container');
+            const mcqPercent = Math.round(results.mcq_score || 0);
+            const writingScore = Math.round(results.writing_score_0_10 || 0);
+            
+            let html = `
+                <div class="success">
+                    <h3 style="margin-bottom: 15px;"> Test Submitted Successfully!</h3>
+                </div>
+                
+                <div class="result-grid">
+                    <div class="result-card">
+                        <div class="result-label">MCQ Score</div>
+                        <div class="result-value mcq">${mcqPercent}%</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Writing Score</div>
+                        <div class="result-value writing">${writingScore}/10</div>
+                    </div>
+                </div>
+                
+                ${results.learner_type ? `
+                    <div class="info">
+                        <strong>Learner Profile:</strong> ${results.learner_type}
+                        <br><strong>Confidence:</strong> ${results.confidence_level}
+                    </div>
+                ` : ''}
+                
+                ${results.weak_topics && results.weak_topics.length > 0 ? `
+                    <div class="improve-box">
+                        <strong>Areas for Improvement:</strong>
+                        <div>${results.weak_topics.join(', ')}</div>
+                    </div>
+                ` : ''}
+            `;
+            
+            container.innerHTML = html;
+            
+            document.getElementById('test-section').classList.remove('active');
+            document.getElementById('results-section').classList.add('active');
+        }
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('error-msg');
+            errorDiv.innerHTML = `<div class="error">${message}</div>`;
+        }
+        
+        function startOver() {
+            document.getElementById('start-section').style.display = 'block';
+            document.getElementById('test-section').classList.remove('active');
+            document.getElementById('results-section').classList.remove('active');
+            document.getElementById('student_name').value = '';
+            document.getElementById('topics').value = '';
+            document.getElementById('error-msg').innerHTML = '';
+            currentTest = null;
+        }
+    </script>
+</body>
+</html>
+
+
